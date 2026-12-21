@@ -2241,6 +2241,14 @@ function doPost(e) {
       const items = kardexFilter === 'ALL' ? kardex : kardex.filter(k => k.tipo === kardexFilter);
       const pendingIds = getPendingMovementIds();
 
+      const banner = document.getElementById('kardexPendingBanner');
+const countEl = document.getElementById('kardexPendingCount');
+const pendingTotal = typeof pendingQueue !== 'undefined' && Array.isArray(pendingQueue)
+  ? pendingQueue.length
+  : pendingIds.size;
+if (countEl) countEl.textContent = String(pendingTotal);
+if (banner) banner.classList.toggle('hidden', pendingTotal === 0);
+
       if (items.length === 0) {
         list.innerHTML = `<div class="bg-white p-8 rounded-2xl border border-slate-200 text-center text-slate-400 text-sm">No hay movimientos registrados.</div>`;
         return;
