@@ -2292,6 +2292,13 @@ if (banner) banner.classList.toggle('hidden', pendingTotal === 0);
       }).join('');
     }
 
+    async function syncPendingToCloud() {
+  if (typeof flushPendingQueue === 'function') {
+    await flushPendingQueue(false);
+    if (typeof renderKardex === 'function') renderKardex();
+  }
+}
+
     function clearCatalogFilters() {
       document.getElementById('searchCatRefDesc').value = '';
       document.getElementById('searchCatExt').value = '';
